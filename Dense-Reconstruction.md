@@ -1,0 +1,166 @@
+## How do I attach my own depth maps/point clouds to the VI-map?
+
+* If your VI-sensor setup already includes a depth sensor or provides a dense stereo pipeline you can attach the depth maps/point clouds  to the VI-map in your front-end or during a post-processing step using the resource system.
+   ```cpp
+   // Example: depth maps that originated from the camera at index 0 of the primary visual odometry camera setup, e.g. by means of a dense stereo matcher.
+   cv::Mat depth_map;
+   vi_map.storeRawDepthMap(depth_map, 0, &vertex);
+   ```
+   ```cpp
+   // Example: depth maps that were recorded by an additional, synchronized sensor, e.g. RGB-D sensor.
+   // Add the external camera model to the VIMission (only once).
+   aslam::Camera camera = ...;
+   aslam::Transformation T_C_B = ...;
+   ...
+   vi_mission.addOptionalCameraWithExtrinsics(camera, T_C_B);
+   ...
+   // For every depth map:
+   cv::Mat depth_map = ...;
+   int64_t timestamp_ns = ...;
+   vi_map.storeOptionalCameraRawDepthMap(camera.id(), timestamp_ns, depth_map, &vi_mission)
+   ```
+
+## How do I compute a reconstruction based on the images attached to the VI-map?
+
+![stereo dense](https://github.com/ethz-asl/maplab/wiki/images/dense/stereo_dense_2.png)
+
+ * **Stereo dense reconstruction:**
+   * Description:
+
+     A (semi-global) block matcher based stereo reconstruction pipeline that computes depth maps or point clouds based on gray-scale images that are attached to your VI-map.
+   * Prerequisites:
+     * A VI-map with one or more missions that use a stereo camera suitable for [planar rectification](http://www.cs.unc.edu/~marc/tutorial/node98.html).
+     * Gray-scale images attached to the VI-map (`backend::ResourceType::kRawImage`)
+     * The stereo camera should be well calibrated to allow for accurate stereo matching.
+   * Command:
+     ```bash
+     stereo_dense_reconstruction [--map_mission_list=ID_A,ID_B,ID_C]
+     ```
+   * Parameters:
+
+     An example flagfile can be found here:
+     ```
+     maplab/algorithms/dense-reconstruction/stereo-dense-reconstruction/parameters/stereo_params.gflags
+     ```
+     Use the flag `--flagfile` to pass the parameters to the console command.
+
+   * Output:
+      * Depth resources (`backend::ResourceType::kRawDepthMap` or `backend::ResourceType::kPointCloudXYZRGBN`) attached to the vertices. 
+
+![img by voxblox](https://github.com/ethz-asl/maplab/wiki/images/dense/voxblox_img.jpeg)
+(Image taken from [voxblox](https://github.com/ethz-asl/voxblox/blob/master/README.md))
+
+* **Depth fusion and surface reconstruction using [voxblox](https://github.com/ethz-asl/voxblox)**
+   * Description:
+
+     A depth fusion algorithm based on a TSDF-based voxel grid, with voxel-hashing. Enables depth fusion and surface reconstruction.
+   * Prerequisites:
+      * A VI-map with one or more aligned, loop closed and optimized missions (in order to achieve a consistent reconstruction).
+      * Depth resources attached to the VI-map. Currently implemented are:
+        * Depth maps (`backend::ResourceType::kRawDepthMap`) + optional gray-scale images (`backend::ResourceType::kRawImage` or `backend::ResourceType::kImageForDepthMap`)
+        * Point clouds (`backend::ResourceType::kPointCloudXYZRGBN`)
+   * Commands:
+     ```bash
+     # Inserts all depth maps into a voxblox TSDF grid and attaches it to the selected missions.
+     create_tsdf_from_depth_maps [--map_mission_list=ID_A,ID_B,ID_C]
+     # Loads the voxblox grid associated with the selected missions, extracts the ISO-surface and stores it as a PLY mesh file.
+     create_mesh_from_tsdf_grid [--map_mission_list=ID_A,ID_B,ID_C] -dense_result_mesh_output_file=output_file.ply
+     ```   
+   * Parameters:
+
+     An example flagfile can be found here:
+     ```
+     maplab/algorithms/dense-reconstruction/stereo-dense-reconstruction/parameters/stereo_params.gflags
+     ```
+     Use the flag `--flagfile` to pass the parameters to the console command.
+
+   * Output:
+     * Voxblox map attached to the selected missions (`backend::ResourceType::kVoxbloxTsdfMap`).
+     * Surface reconstruction mesh as PLY file.
+
+![pmvs export](https://github.com/ethz-asl/maplab/wiki/images/dense/pmvs_large.png)
+
+ * **Map export und subsequent reconstruction using [CMVS](https://www.di.ens.fr/cmvs/)/[PMVS2](https://www.di.ens.fr/pmvs/)**
+    * Description:
+       
+      Export function to convert the VI-map and its image resources to a format that is compatible with CMVS/PMVS, a patch-based multi-view stereo reconstruction pipeline (offline). 
+    * Prerequisites:
+       * Check out and build [cmvs_pmvs_catkin](https://github.com/ethz-asl/cmvs_pmvs_catkin) in your workspace. (Catkinized version of [CMVS](https://www.di.ens.fr/cmvs/)/[PMVS2](https://www.di.ens.fr/pmvs/))
+       * A VI-map with one or more missions that have RGB images (`backend::ResourceType::kRawColorImage`) or gray-scale images (`backend::ResourceType::kRawImage`) attached to it. Be aware that using gray-scale images significantly decreases the performance of PMVS and requires some parameter tuning.
+    * Command:
+      ```bash 
+      export_for_pmvs [--map_mission_list=ID_A,ID_B,ID_C] -pmvs_reconstruction_folder=export_folder
+      ...
+      # Get and build cmvs_pmvs_catkin
+      ```
+      Follow the instructions in the cmvs_pmvs_catkin README and execute:
+
+      ```bash
+      rosrun cmvs_catkin cmvs $PMVS_FOLDER 20
+      rosrun pmvs_catkin genOption $PMVS_FOLDER
+      sh $PMVS_FOLDER/pmvs.sh
+      ```
+    * Parameters:
+      ```
+      -cmvs_use_only_good_landmarks (If enabled, only good landmarks are used to
+        cluster the images.) type: bool default: true
+      -pmvs_reconstruction_folder (Output folder of the PMVS export.) type: string default: ""
+      -pmvs_undistortion_alpha (Determines how many invalid pixels are part of
+        the undistorted image. [0 = none, 1 = all]) type: double default: 0
+      -pmvs_undistortion_scale (Scale of undistorted image.) type: double
+        default: 1
+      -pmvs_use_color_images (If true, PMVS will only use VisualFrames with color
+        images, otherwise only the grayscale images.) type: bool default: true
+      ```
+ * **Coming soon:**
+  
+   ![mono_dense](https://github.com/ethz-asl/maplab/wiki/images/dense/mono_dense.png)
+
+   * **[Monocular dense reconstruction](https://github.com/ethz-asl/open_mono_dense_reconstruction)**
+     * Description:
+  
+       Motion stereo pipeline that selects suitable stereo pairs based on landmark covisibility and employs polar and planar rectification to enable the reconstruction using a (semi-global) block matcher.
+     * Prerequisites:
+       * A VI-map with one or more missions and a gray-scale camera.
+       * Gray-scale images attached to the VI-map (`backend::ResourceType::kRawImage`)
+       * The stereo camera should be well calibrated to allow for accurate multi-view-stereo matching.
+     * Command:
+       ```bash
+       mono_dense_reconstruction [--map_mission_list=ID_A,ID_B,ID_C]
+       ```
+     * Parameters:
+       ```
+       -mvs_depth_map_optimizer_sigma_polar_rect (Sigma for depth map optimization
+         assuming the depth map was created using polar rectification.)
+         type: double default: 0.01
+       -mvs_depth_map_optimizer_window_size (Window size for depth map
+         optimization.) type: int32 default: 5
+       -mvs_min_baseline_for_candidates_m (Minimum baseline between two frames to
+         be considered for dense reconstruction.) type: double default: 0.02
+       -mvs_min_number_of_common_landmarks (Minimal number of common landmarks for
+         candidate selection.) type: uint64 default: 5
+       -mvs_num_mvs_pair_candidates (Number of potential MVS pair candidates
+         passed on to the mono_dense_reconstruction library.) type: uint64
+         default: 20
+       -mvs_planar_rectification_threshold (This threshold determines whether or
+         not a frame pair is rectifiied using the planar rectification algorithm.
+         By increasing this threshold mono dense reconstruction will try to
+         rectify images that are less ideal based their relative position and the
+         average scene depth. If a frame pair is rejected by both polar and planar
+         rectification it won't be reconstructed. [0, 10]) type: double default: 5  
+       -mvs_polar_rectification_threshold (This threshold determines whether or
+         not a frame pair is rectifiied using the polar rectification algorithm.
+         By increasing this threshold mono dense reconstruction will try to
+         rectify images that are less ideal based their relative position and the
+         average scene depth. If a frame pair is rejected by both polar and planar
+         rectification it won't be reconstructed. [0, 10]) type: double default: 5
+       -mvs_reconstruct_only_every_nth_vertex (Reconstruct only every Nth vertex.)
+         type: uint64 default: 1
+       -mvs_simulate_mono_cam (If true, the Densificator does not consider
+         VisualFrames with different frame indices as potential candidates for
+         densification.) type: bool default: false
+       -mvs_vision_frame_cache_size (Number of VisionFrames that are cached at one
+         time.) type: uint64 default: 100
+       ```
+     * Output:
+       * Depth map resources (`backend::ResourceType::kRawDepthMap`) attached to the vertices.

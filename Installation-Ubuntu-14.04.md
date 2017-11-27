@@ -1,0 +1,1 @@
+You can follow the guide [[Installation Ubuntu 16.04]]. The only difference is that Ubuntu 14.04 uses ROS indigo instead of kinetic. Install indigo using the instruction from the official [website](http://wiki.ros.org/indigo/Installation/Ubuntu). Apart from that follow the instructions for 16.04
