@@ -10,7 +10,7 @@
 - [[Sample Datasets]]
 
 ### Tutorials for ROVIOLI (Online frontend)
-- [[Introduction to ROVIOLI]]: *comming soon* (data flows, estimator design, settings.)
+- [[Introduction to ROVIOLI]]: *coming soon* (data flows, estimator design, settings.)
 - [[Running ROVIOLI in VIO mode]]: calibration files, rostopics, bag/topic mode, visualization
 - [[Running ROVIOLI in Localization mode]]
 - [[Multi-session mapping with ROVIOLI]]
