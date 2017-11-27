@@ -74,13 +74,13 @@ cd src
 
 Now you can clone maplab and its dependencies, either via HTTPS or SSH.
 
-### Cloning over HTTPS
+### Cloning over HTTPS (no github account needed)
 ```bash
 git clone https://github.com/ethz-asl/maplab.git --recursive
 git clone git@github.com:ethz-asl/maplab_dependencies --recursive
 ```
 
-### Cloning over SSH
+### Cloning over SSH (github account needed)
 ```bash
 git clone git@github.com:ethz-asl/maplab.git --recursive
 git clone git@github.com:ethz-asl/maplab_dependencies.git --recursive
