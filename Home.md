@@ -10,7 +10,7 @@
 - [[Sample Datasets]]
 
 ### Tutorials for ROVIOLI (Online frontend)
-- [[Introduction to ROVIOLI]]: data flows, estimator design, settings.
+- [[Introduction to ROVIOLI]]: *comming soon* (data flows, estimator design, settings.)
 - [[Running ROVIOLI in VIO mode]]: calibration files, rostopics, bag/topic mode, visualization
 - [[Running ROVIOLI in Localization mode]]
 - [[Multi-session mapping with ROVIOLI]]
@@ -30,7 +30,7 @@
   - [[Stereo Dense Reconstruction]]: EuRoC, multi-session reconstruction use-case
 
 ### Hardware integration and sensor calibration
-- [[How to integrate a new sensor]]: coming soon (IMU-Sigmas - Janosch's tutorial)
+- [[How to integrate a new sensor]]: *coming soon* (IMU-Sigmas - Janosch's tutorial)
 - [[Sensor Calibration Format]]: ncamera, imu-sigmas
 - [[Initial sensor calibration with Kalibr]]
 - [[Sensor calibration refinement]]: refine your sensor calibration
