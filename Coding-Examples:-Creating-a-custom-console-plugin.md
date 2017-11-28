@@ -101,6 +101,62 @@ class HelloWorldPlugin : public common::ConsolePluginBase {
 MAPLAB_CREATE_CONSOLE_PLUGIN(HelloWorldPlugin);
 ```
 
+# Interfacing with a VI map
+Add the following dependencies to your `package.xml`:
+```xml
+  <depend>map_manager</depend>
+  <depend>vi_map</depend>
+```
+
+In `src/hello-world-plugin.cc`, add the following includes:
+```cpp
+#include <string>
+#include <map-manager/map-manager.h>
+#include <vi-map/vi-map.h>
+```
+
+Then you can add your new command in the constructor of your previously created class:
+```cpp
+  HelloWorldPlugin(common::Console* console)
+      : common::ConsolePluginBase(console) {
+
+    ...
+
+    addCommand(
+        {"my_vi_map_command"},
+
+        [this]() -> int {
+          // Get the currently selected map.
+          std::string selected_map_key;
+
+          // This function will write the name of the selected map key into
+          // selected_map_key. The function will return false and print an error
+          // message if no map key is selected.
+          if (!getSelectedMapKeyIfSet(&selected_map_key)) {
+            return common::kStupidUserError;
+          }
+
+          // Create a map manager instance.
+          vi_map::VIMapManager map_manager;
+
+          // Get and lock the map which blocks all other access to the map.
+          vi_map::VIMapManager::MapWriteAccess map =
+              map_manager.getMapWriteAccess(selected_map_key);
+
+          // Now run your algorithm on the VI map.
+          // E.g., we can get the number of missions and print it.
+          const size_t num_missions = map->numMissions();
+          std::cout << "The VI map " << selected_map_key << " contains "
+                    << num_missions << " missions." << std::endl;
+
+          return common::kSuccess;
+        },
+
+        "This command will run an awesome VI map algorithm.",
+        common::Processing::Sync);
+  }
+```
+
 # Testing your plugin
 After you have created your plugin, you can compile your plugin:
 ```
@@ -124,6 +180,8 @@ maplab <>:/$ help --plugin hello_world_plugin
 Showing help for plugin hello_world_plugin.
   hello_world, hello
     This command prints "Hello World!" to the console.
+  my_vi_map_command
+    This command will run an awesome VI map algorithm.
 ```
 
 You can also call your new command and see that it works as intended:
@@ -131,6 +189,15 @@ You can also call your new command and see that it works as intended:
 maplab <>:/$ hello_world 
 Hello world!
 ```
+
+Or if you have a map loaded, you can use the other command:
+```
+maplab <my_map>:/$ my_vi_map_command 
+The VI map my_map contains 1 missions.
+```
+
+# Download the code
+You can download the package from this article [here](http://robotics.ethz.ch/~asl-datasets/maplab/coding_examples/hello-world-plugin.tar.gz).
 
 # Further reading
 - You can now extend your package to contain arbitrary code in your commands. E.g., you may want to make a console command out of [this example](Coding-Examples%3A-Working-with-the-VI-Map).
