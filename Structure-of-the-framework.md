@@ -1,7 +1,9 @@
-The maplab framework consists of two major parts: an online frontend ROVIOLI and the offline maplab console.
+The maplab framework consists of two major parts: 
 
-![sheep](images/logos/maplab.png)
-![rovioli](images/logos/rovioli.png)
+<img src="https://github.com/ethz-asl/maplab/wiki/images/logos/maplab.png" width="250">
+<img src="https://github.com/ethz-asl/maplab/wiki/images/logos/rovioli.png" width="250">
+
+an online frontend ROVIOLI and the offline maplab console.
 
 ## ROVIOLI frontend
 
