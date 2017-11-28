@@ -55,6 +55,8 @@ Finally, we can take care of the C++ code. Create a file `src/hello-world-plugin
 #include <console-common/console-plugin-base.h>
 
 // Your new plugin needs to derive from ConsolePluginBase.
+// (Alternatively, you can derive from ConsolePluginBaseWithPlotter if you need
+// RViz plotting abilities for your VI map.)
 class HelloWorldPlugin : public common::ConsolePluginBase {
  public:
   // Every plugin needs to implement a getPluginId function which returns a
