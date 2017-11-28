@@ -93,7 +93,6 @@ These steps are only necessary if you plan on contributing to maplab.
 ```bash
 cd $CATKIN_WS/src/maplab
 ./tools/linter/init-git-hooks.py
-cd ..
 ```
 
 ### Building maplab
