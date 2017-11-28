@@ -1,7 +1,7 @@
 These article points to datasets that can be used with maplab and ROVIOLI.
 
 ## CLA dataset (from the paper)
-[<img src="https://github.com/ethz-asl/maplab/wiki/images/cla/cla_1.png" height="500" />](https://github.com/ethz-asl/maplab/wiki/images/cla/cla_1.png)
+<img src="https://github.com/ethz-asl/maplab/wiki/images/cla/cla_1.png" width="500">
 
 Description | Rosbag |VI map
 --------|:------:|:--:
@@ -14,14 +14,15 @@ CLA floor F for localization | [Link](http://robotics.ethz.ch/~asl-datasets/mapl
 Merged and optimized VI map of CLA floors F, G, H and J | - | *coming soon*
 
 ## Zurich old town dataset (from the paper)
-![Nope](http://robotics.ethz.ch/~asl-datasets/maplab/zurich_old_town_maps/zurich_old_town_landmarks_optimized.gif)
+<img src="http://robotics.ethz.ch/~asl-datasets/maplab/zurich_old_town_maps/zurich_old_town_landmarks_optimized.gif" width="500">
+
 
 Description | Type |Link
 --------|------|--
 Optimized map | VI map | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/zurich_old_town_maps/zurich_old_town.tar.gz)
 
 ## EuRoC MAV datasets (from the paper)
-[<img src="https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png" height="300" />](https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png)
+<img src="https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png" width="500">
 
 Description | Rosbag | VI map (unoptimized) | VI map for reconstruction
 -----|:---:|:---:|:----:
