@@ -8,6 +8,17 @@ The command `rtl` retriangulates all landmarks in the VI map and reevaluates the
 
 Note: ROVIOLI already retriangulates all landmarks before the VI map is saved.
 
+## Note: output of commands
+Most of the text output of the commands is hidden by default. You can see more detailed output of each command by using the standard Google Logging ``-v=<log_level>`` command. You can try to call:
+```
+rtl -v=3
+```
+to increase the verbosity and then standard:
+```
+rtl
+```
+and compare the output. The ``-v`` switch can be used with each maplab console command.
+
 # Keyframing
 The command `kfh` applies a heuristics-based keyframing on the VI map.
 This will remove certain vertices from the map and merge the neighboring edges.
