@@ -1,16 +1,5 @@
 These article points to datasets that can be used with maplab and ROVIOLI.
 
-## EuRoC MAV datasets (from the paper)
-[<img src="https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png" height="300" />](https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png)
-
-Description | Rosbag | VI map (unoptimized) | VI map for reconstruction
------|:---:|:---:|:----:
-MH01 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_01_easy/MH_01_easy.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_01_easy.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml1.tar.gz)
-MH02 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_02_easy/MH_02_easy.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_02_easy.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml2.tar.gz)
-MH03 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_03_medium/MH_03_medium.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_03_medium.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml3.tar.gz)
-
-Rosbags for the other EuRoC datasets can be downloaded from [here](http://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets).
-
 ## CLA dataset (from the paper)
 [<img src="https://github.com/ethz-asl/maplab/wiki/images/cla/cla_1.png" height="500" />](https://github.com/ethz-asl/maplab/wiki/images/cla/cla_1.png)
 
@@ -30,3 +19,14 @@ Merged and optimized VI map of CLA floors F, G, H and J | - | *coming soon*
 Description | Type |Link
 --------|------|--
 Optimized map | VI map | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/zurich_old_town_maps/zurich_old_town.tar.gz)
+
+## EuRoC MAV datasets (from the paper)
+[<img src="https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png" height="300" />](https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png)
+
+Description | Rosbag | VI map (unoptimized) | VI map for reconstruction
+-----|:---:|:---:|:----:
+MH01 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_01_easy/MH_01_easy.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_01_easy.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml1.tar.gz)
+MH02 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_02_easy/MH_02_easy.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_02_easy.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml2.tar.gz)
+MH03 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_03_medium/MH_03_medium.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_03_medium.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml3.tar.gz)
+
+Rosbags for the other EuRoC datasets can be downloaded from [here](http://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets).
