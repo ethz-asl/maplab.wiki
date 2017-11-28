@@ -24,9 +24,9 @@ It permits to refine the map, merge multiple maps together and use them e.g. for
 * dense reconstruction and an interface to [Voxblox](https://github.com/ethz-asl/voxblox).
 
 ## Typical workflow with maplab
+<img src="https://github.com/ethz-asl/maplab/wiki/images/diagrams/maplab_dataflow.png" width="500">
+
 * (a) Build maps using ROVIOLI in the VIO mode.
 * (b) Refine the maps using the maplab console. Merge multiple maps together. Perform experiments and apply your algorithms of choice.
 * (c) optional: Use the resulting map to localize using ROVIOLI in the Localization Mode. The localization increases the accuracy of the visual-inertial pose estimation.
-
-![maplab_flow](images/diagrams/maplab_dataflow.png)
 
