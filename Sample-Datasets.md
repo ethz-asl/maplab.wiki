@@ -25,7 +25,7 @@ Merged and optimized VI map of CLA floors F, G, H and J | VI map | *coming soon*
 Calibration data for CLA rosbags | Calibration | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/multi_session_mapping_CLA/calibration/)
 
 ## Zurich old town dataset (from the paper)
-![Nope](http://robotics.ethz.ch/~asl-datasets/maplab/zurich_old_town_maps/zurich_old_town_landmarks_700.gif)
+![Nope](http://robotics.ethz.ch/~asl-datasets/maplab/zurich_old_town_maps/zurich_old_town_landmarks_optimized.gif)
 
 Description | Type |Link
 --------|------|--
