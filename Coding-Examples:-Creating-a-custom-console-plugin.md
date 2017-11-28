@@ -1,4 +1,5 @@
 In this tutorial, we will write a console plugin with a command to print a `Hello world` message.
+The code that is produced in this tutorial can be downloaded from [here](http://robotics.ethz.ch/~asl-datasets/maplab/coding_examples/hello-world-plugin.tar.gz).
 
 # Creating a package for your plugin
 First, create a new package:
@@ -197,9 +198,6 @@ Or if you have a map loaded, you can use the other command:
 maplab <my_map>:/$ my_vi_map_command 
 The VI map my_map contains 1 missions.
 ```
-
-# Download the code
-You can download the package from this article [here](http://robotics.ethz.ch/~asl-datasets/maplab/coding_examples/hello-world-plugin.tar.gz).
 
 # Further reading
 - You can now extend your package to contain arbitrary code in your commands. E.g., you may want to make a console command out of [this example](Coding-Examples%3A-Working-with-the-VI-Map).
