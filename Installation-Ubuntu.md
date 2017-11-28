@@ -7,15 +7,15 @@
 export UBUNTU_VERSION=xenial #(Ubuntu 16.04: xenial, Ubuntu 14.04: trusty)
 export ROS_VERSION=kinetic #(Ubuntu 16.04: kinetic, Ubuntu 14.04: indigo)
 
-sudo apt-get install software-properties-common
+sudo apt install software-properties-common
 sudo add-apt-repository "deb http://packages.ros.org/ros/ubuntu $UBUNTU_VERSION main"
 wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | sudo apt-key add -
-sudo apt-get update
+sudo apt update
 
-sudo apt-get install ros-$ROS_VERSION-desktop-full "ros-$ROS_VERSION-tf2-*" "ros-$ROS_VERSION-camera-info-manager*"              
+sudo apt install ros-$ROS_VERSION-desktop-full "ros-$ROS_VERSION-tf2-*" "ros-$ROS_VERSION-camera-info-manager*"              
 
 # Install framework dependencies.
-sudo apt-get install autotools-dev ccache doxygen dh-autoreconf git libgtest-dev libreadline-dev libssh2-1-dev pylint clang-format-3.8 python-autopep8 python-catkin-tools python-pip python-git python-setuptools python-termcolor python-wstool 
+sudo apt install autotools-dev ccache doxygen dh-autoreconf git libgtest-dev libreadline-dev libssh2-1-dev pylint clang-format-3.8 python-autopep8 python-catkin-tools python-pip python-git python-setuptools python-termcolor python-wstool 
 
 sudo pip install requests
 ```
@@ -25,7 +25,7 @@ sudo pip install requests
 ```bash
 sudo rosdep init
 rosdep update
-echo ". /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+echo ". /opt/ros/$ROS_VERSION/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -33,7 +33,7 @@ source ~/.bashrc
 ccache is a tool that caches intermediate build files to speed up rebuilds of the same code. On Ubuntu it can be set up with the following command. The max. cache size is set to 10GB and can be adapt on the lines below:
 
 ```bash
-sudo apt-get install -y ccache &&\
+sudo apt install -y ccache &&\
 echo 'export PATH="/usr/lib/ccache:$PATH"' | tee -a ~/.bashrc &&\
 source ~/.bashrc && echo $PATH
 ccache --max-size=10G
