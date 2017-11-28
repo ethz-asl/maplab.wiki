@@ -1,4 +1,4 @@
-In this tutorial, we will write a console plugin with a command to print a `Hello world` message.
+In this tutorial, we will write a console plugin with a command to print a `Hello world` message and a command to interact with a VI map.
 The code that is produced in this tutorial can be downloaded from [here](http://robotics.ethz.ch/~asl-datasets/maplab/coding_examples/hello-world-plugin.tar.gz).
 
 # Creating a package for your plugin
