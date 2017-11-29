@@ -1,4 +1,4 @@
-<img src="https://github.com/ethz-asl/maplab/wiki/readme_images/old_town_vs_optimized.gif" width="600">
+<img src="https://github.com/ethz-asl/maplab/wiki/readme_images/old_town_vs_optimized.gif" width="500">
 
 ### Overview and Introduction
 - [[Introduction to the Maplab Framework]]
