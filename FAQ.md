@@ -1,6 +1,6 @@
 **Content:**
-* [Installation](#Installation)
-* [Miscellaneous](#Miscellaneous)
+* [Installation](#installation)
+* [Miscellaneous](#miscellaneous)
 
 
 # Installation
