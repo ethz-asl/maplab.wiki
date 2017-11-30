@@ -4,6 +4,7 @@
 - [[Introduction to the Maplab Framework]]
 - [[Structure of the framework]]
 - [[Related Research]]
+- [[FAQ]]
 
 ### Installation
 - [[Installation Ubuntu]]
