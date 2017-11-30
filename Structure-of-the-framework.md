@@ -1,7 +1,7 @@
 The maplab framework consists of two major parts: 
 
+<img src="https://github.com/ethz-asl/maplab/wiki/logos/rovioli.png" width="250"><br>
 <img src="https://github.com/ethz-asl/maplab/wiki/logos/maplab.png" width="250">
-<img src="https://github.com/ethz-asl/maplab/wiki/logos/rovioli.png" width="250">
 
 an online frontend ROVIOLI and the offline maplab console.
 
