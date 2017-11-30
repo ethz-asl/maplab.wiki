@@ -15,6 +15,10 @@ Please only build maplab: `catkin build maplab`
 
 Add `CATKIN_IGNORE` packages to the superfluous packages.
 
+## Q: Why are the dependencies in a separate repository and not submodules in maplab?
+
+The decision to move the dependencies to a separate repository was motivated by the fact that someone might want to integrate maplab in their existing catkin workspace. This will require some additional effort, however, having an external dependencies-repository should make it easier to combine the maplab dependencies with the dependencies of the existing workspace.
+
 ## Q: Compilation failed because protoc was not found.
 
 If you get an issue similar to this:
