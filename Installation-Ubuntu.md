@@ -30,7 +30,7 @@ source ~/.bashrc
 ```
 
 ## (OPTIONAL) Install ccache for faster rebuilds.
-ccache is a tool that caches intermediate build files to speed up rebuilds of the same code. On Ubuntu it can be set up with the following command. The max. cache size is set to 10GB and can be adapt on the lines below:
+ccache is a tool that caches intermediate build files to speed up rebuilds of the same code. On Ubuntu it can be set up with the following command. The max. cache size is set to 10GB and can be adapted in the lines below:
 
 ```bash
 sudo apt install -y ccache &&\
