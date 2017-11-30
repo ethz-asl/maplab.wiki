@@ -100,56 +100,8 @@ cd $CATKIN_WS/src/maplab
 cd $CATKIN_WS
 catkin build maplab
 ```
+**Note:** Currently some of our dependencies contain superfluous packages that will not have all the necessary dependencies. Therefore compilation will fail for these packages, if you try to build the complete workspace with: `catkin build`. Please have a look at the [FAQ](https://github.com/ethz-asl/maplab/wiki/FAQ#q-why-do-i-get-missing-dependencies-when-building-the-maplab-workspace)
 
-## Solutions to specific issues
+## Troubleshooting
 
-### Protobuf issue: protoc: Command not found
-If you get an issue similar to this:
-```
-make[2]: /home/user/maplab_ws/devel/.private/maplab_common/bin/protoc: Command not found
-make[2]: *** [compiled_proto/maplab-common/id.pb.cc] Error 127
-make[2]: *** Waiting for unfinished jobs....
-```
-
-Make sure that your workspace layout is `merge`:
-```bash
-cd ~/$CATKIN_WS
-catkin clean  # Necessary to clean up your workspace as your layout will change.
-catkin config --merge-devel
-``` 
-
-You can check if your workspace is properly set up by running:
-```bash
-$ catkin config
----------------------------------------------------------------------------
-Profile:                     default
-Extending:        [explicit] /opt/ros/kinetic
-Workspace:                   /home/user/maplab_ws
----------------------------------------------------------------------------
-...
----------------------------------------------------------------------------
-Devel Space Layout:          merged    # <-- This should say `merged`.
-Install Space Layout:        None
----------------------------------------------------------------------------
-...
-```
-
-### opencv3_catkin build freezes.
-A known cause for this is an installed MATLAB using a network licence. The build can stall on getting the licence authenticated; so make sure that the licence server can be accessed, connect to the VPN if required.
-
-### Error of libGL.so with Nvidia drivers 
-```
-make[5]: *** No rule to make target '/usr/lib/x86_64-linux-gnu/libGL.so', needed by 'lib/libopencv_viz.so.3.2.0'.  Stop.
-```
-consider redefining the symbolic link that somehow got lost in your Ubuntu by:
-```
-sudo rm /usr/lib/x86_64-linux-gnu/libGL.so
-sudo ln -s /usr/lib/libGL.so.1 /usr/lib/x86_64-linux-gnu/libGL.so
-```
-
-### ImportError: No module named 'requests'
-Install requests by calling:
-```
-sudo pip install requests
-```
-
+Please visit the [[FAQ]] section.
