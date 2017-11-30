@@ -1,5 +1,6 @@
 **Content:**
 * [Installation](#installation)
+* [ROVIOLI](#rovioli)
 * [Miscellaneous](#miscellaneous)
 
 
@@ -69,6 +70,16 @@ sudo ln -s /usr/lib/libGL.so.1 /usr/lib/x86_64-linux-gnu/libGL.so
 Install requests by calling:
 ```
 sudo pip install requests
+```
+
+# ROVIOLI
+
+## Q: How can I make ROVIOLI stop appending "image_raw" to the image topic?
+
+Use the `--vio_camera_topic_suffix` flag to change or remove the suffix when running ROVIOLI:
+
+```
+--vio_camera_topic_suffix="" # To remove the suffix completely
 ```
 
 # Miscellaneous
