@@ -12,4 +12,4 @@ Add `CATKIN_IGNORE` packages to the superfluous packages.
 
 That's why:
 
-<img src="https://github.com/ethz-asl/maplab/wiki/readme_images/sheep.gif" width="500">
+<img src="https://github.com/ethz-asl/maplab/wiki/readme_images/cool_sheep.gif" width="500">
