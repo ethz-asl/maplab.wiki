@@ -39,6 +39,12 @@ rosrun rovioli rovioli \
   --map_builder_save_image_as_resources=false \
   --datasource_rosbag=$ROSBAG $REST
 ```
+Note: 
+```bash
+# Use this flag to remove (or change) the suffix (default: image_raw) from the camera topic.
+--vio_camera_topic_suffix=""
+```
+
 
 Now, start a roscore and run the dataset:
 ```bash
@@ -86,6 +92,11 @@ rosrun rovioli rovioli \
   --save_map_folder="$LOCALIZATION_MAP_OUTPUT" \
   --map_builder_save_image_as_resources=false \
   --optimize_map_to_localization_map=false $REST
+```
+Note: 
+```bash
+# Use this flag to remove (or change) the suffix (default: image_raw) from the camera topic.
+--vio_camera_topic_suffix=""
 ```
 
 Now, using a Euroc dataset as a live source, call:
