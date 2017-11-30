@@ -78,7 +78,7 @@ sudo pip install requests
 
 Use the `--vio_camera_topic_suffix` flag to change or remove the suffix when running ROVIOLI:
 
-```
+```bash
 --vio_camera_topic_suffix="" # To remove the suffix completely
 ```
 
