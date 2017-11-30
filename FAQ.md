@@ -1,3 +1,8 @@
+**Content:**
+* [Installation](#Installation)
+* [Miscellaneous](#Miscellaneous)
+
+
 # Installation
 
 ## Q: Why do I get missing dependencies when building the maplab workspace?
