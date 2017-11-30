@@ -24,7 +24,7 @@ Optimized map | VI map | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/zur
 ## EuRoC MAV datasets (from the paper)
 <img src="https://github.com/ethz-asl/maplab/wiki/images/multi-map-initial.png" width="500">
 
-Description | Rosbag | VI map (unoptimized) | VI map for reconstruction
+Description | Rosbag | VI map (unoptimized) | VI map for reconstruction (with images)
 -----|:---:|:---:|:----:
 MH01 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_01_easy/MH_01_easy.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_01_easy.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml1.tar.gz)
 MH02 | [Link](http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_02_easy/MH_02_easy.bag) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/euroc_vi_maps/MH_02_easy.tar.gz) | [Link](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/euroc_ml2.tar.gz)
