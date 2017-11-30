@@ -103,6 +103,37 @@ catkin build maplab
 
 ## Solutions to specific issues
 
+### Protobuf issue: protoc: Command not found
+If you get an issue similar to this:
+```
+make[2]: /home/user/maplab_ws/devel/.private/maplab_common/bin/protoc: Command not found
+make[2]: *** [compiled_proto/maplab-common/id.pb.cc] Error 127
+make[2]: *** Waiting for unfinished jobs....
+```
+
+Make sure that your workspace layout is `merge`:
+```bash
+cd ~/$CATKIN_WS
+catkin clean  # Necessary to clean up your workspace as your layout will change.
+catkin config --merge-devel
+``` 
+
+You can check if your workspace is properly set up by running:
+```bash
+$ catkin config
+---------------------------------------------------------------------------
+Profile:                     default
+Extending:        [explicit] /opt/ros/kinetic
+Workspace:                   /home/user/maplab_ws
+---------------------------------------------------------------------------
+...
+---------------------------------------------------------------------------
+Devel Space Layout:          merged    # <-- This should say `merged`.
+Install Space Layout:        None
+---------------------------------------------------------------------------
+...
+```
+
 ### opencv3_catkin build freezes.
 A known cause for this is an installed MATLAB using a network licence. The build can stall on getting the licence authenticated; so make sure that the licence server can be accessed, connect to the VPN if required.
 
