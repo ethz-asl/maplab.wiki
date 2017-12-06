@@ -1,6 +1,6 @@
 This tutorial will show you how to compute a globally consistent multi-map reconstruction based on multiple EUROC datasets
 
-![EuRoC consistent 3D reconstruction](http://robotics.ethz.ch/~asl-datasets/maplab/stereo_reconstruction_EuRoC/stereo_dense_reconstruction.png)
+![EuRoC consistent 3D reconstruction](images/dense/stereo_dense_reconstruction.png)
 
 ### Datasets:
 

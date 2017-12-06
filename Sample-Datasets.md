@@ -14,7 +14,7 @@ CLA floor F for localization | [Link](http://robotics.ethz.ch/~asl-datasets/mapl
 Merged and optimized VI map of CLA floors F, G, H and J | - | *coming soon*
 
 ## Zurich old town dataset (from the paper)
-<img src="http://robotics.ethz.ch/~asl-datasets/maplab/zurich_old_town_maps/zurich_old_town_landmarks_optimized.gif" width="500">
+<img src="images/zurich_old_town_landmarks_optimized.gif" width="500">
 
 
 Description | Type |Link
