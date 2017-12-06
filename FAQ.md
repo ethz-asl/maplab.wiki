@@ -1,5 +1,6 @@
 **Content:**
 * [Installation](#installation)
+* [Sensors](#sensors)
 * [ROVIOLI](#rovioli)
 * [Miscellaneous](#miscellaneous)
 
@@ -71,6 +72,12 @@ Install requests by calling:
 ```
 sudo pip install requests
 ```
+# Sensors
+
+## Q: How can I use Tango devices to create rosbags?
+
+Use the [Tango ROS Streamer app](http://wiki.ros.org/tango_ros_streamer) to publish the sensor data to ROS and record a rosbag.
+
 
 # ROVIOLI
 
