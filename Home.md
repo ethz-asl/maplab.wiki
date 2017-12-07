@@ -25,6 +25,7 @@
   - [[Map visualization]]: see your map in RViz!
   - [[Preparing a single-session map]]: optimization, loop-closure
   - [[Understanding loop-closure]]
+  - [[Optimizing VI-Maps]]
   - [[Preparing a multi-session map]]: map anchoring, loop-closure, pose-graph relaxation
   - [[Dense Reconstruction]]: attaching resources to map, available reconstruction tools
 - **Use-cases:**
