@@ -18,7 +18,7 @@ Hints:
         # Minimum angle disparity of observers for a landmark to be well constrained.
    --vi_map_landmark_quality_min_observers
         # Minimum number of observers for a landmark to be well constrained.
-   --vi_map_landmark_quality_max_distance_from_closest_observer
+   --vi_map_landmark_quality_min_distance_from_closest_observer
         # Maximum distance from closest observer for a landmark to be well constrained [m].
    --vi_map_landmark_quality_max_distance_from_closest_observer
         # Minimum distance from closest observer for a landmark to be well constrained [m].
