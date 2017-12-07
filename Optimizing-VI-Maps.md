@@ -12,7 +12,7 @@ Hints:
    --ba_num_iterations                # Set the maximum number of iterations of the optimization.
    --ba_visualize_every_n_iterations  # Visualize the result of the optimization at every Nth step.
    ```
- * Only landmarks flagged as 'good' will be part of the optimization. The following flags can be used to the the parameters of the quality metrics:
+ * Only landmarks flagged as 'good' will be part of the optimization. The following flags can be used to set the parameters of the quality metrics:
    ```bash
    --vi_map_landmark_quality_min_observation_angle_deg
         # Minimum angle disparity of observers for a landmark to be well constrained.
