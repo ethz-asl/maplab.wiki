@@ -12,5 +12,20 @@ Hints:
    --ba_num_iterations                # Set the maximum number of iterations of the optimization.
    --ba_visualize_every_n_iterations  # Visualize the result of the optimization at every Nth step.
    ```
+ * Only landmarks flagged as 'good' will be part of the optimization. The following flags can be used to the the parameters of the quality metrics:
+   ```bash
+   --vi_map_landmark_quality_min_observation_angle_deg
+        # Minimum angle disparity of observers for a landmark to be well constrained.
+   --vi_map_landmark_quality_min_observers
+        # Minimum number of observers for a landmark to be well constrained.
+   --vi_map_landmark_quality_max_distance_from_closest_observer
+        # Maximum distance from closest observer for a landmark to be well constrained [m].
+   --vi_map_landmark_quality_max_distance_from_closest_observer
+        # Minimum distance from closest observer for a landmark to be well constrained [m].
+   ```
+   The landmark quality can be (re-)evaluated using the `rtl` or '`evaluate_landmark_quality` command (before the optimization):
+   ```
+   evaluate_landmark_quality  --vi_map_landmark_quality_min_observers=2 ...
+   ```
 
 
