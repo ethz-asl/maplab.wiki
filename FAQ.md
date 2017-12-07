@@ -2,6 +2,7 @@
 * [Installation](#installation)
 * [Sensors](#sensors)
 * [ROVIOLI](#rovioli)
+* [Optimization](#optimization)
 * [Miscellaneous](#miscellaneous)
 
 
@@ -88,6 +89,13 @@ Use the `--vio_camera_topic_suffix` flag to change or remove the suffix when run
 ```bash
 --vio_camera_topic_suffix="" # To remove the suffix completely
 ```
+
+# Optimization
+
+## Q: My map only contains very few landmarks. Why?
+
+Most of the commands (such as optimization, loop-closure, visualization, etc.) only work on landmarks that are flagged as 'good'. The default parameters for these quality metrics might not be optimal for your use-case. Have a look at the following page and check if some parameter need to be adapted for your use-case:
+https://github.com/ethz-asl/maplab/wiki/Optimizing-VI-Maps
 
 # Miscellaneous
 
