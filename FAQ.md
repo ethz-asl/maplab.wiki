@@ -84,7 +84,7 @@ Since we support both Ubuntu 14.04 and 16.04 and even have some OSX users (no of
 Most catkinized dependencies will first download an archive or checkout a git repository.
 If your internet connection is unstable or very slow these dependencies might fail to build.
 
-If you are unable to get access to a stable internet connection, you can try to manually download the zip files/checkout the git repositories and copy them in the appropriate folder, as suggested [here](http://blog.csdn.net/wendox/article/details/78734422). You will find the download/git link and the target folder in the `CMakeLists.txt` file in the `ExternalProject_Add` block. 
+If you are unable to get access to a stable internet connection, you can try to manually download the zip files/checkout the git repositories and copy them in the appropriate folder. You will find the download/git link and the target folder in the `CMakeLists.txt` file in the `ExternalProject_Add` block. 
 
 **Example - `opencv3_catkin`:**
 ```cmake
