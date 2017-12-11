@@ -73,6 +73,31 @@ Install requests by calling:
 ```
 sudo pip install requests
 ```
+
+
+## Q: I have problems building the {opencv3, ceres, eigen, protobuf,...}_catkin package.
+
+Most catkinized dependencies will first download an archive or checkout a git repository.
+If your internet connection is unstable or very slow these dependencies might fail to build.
+
+If you are unable to get access to a stable internet connection, you can try to manually download the zip files/checkout the git repositories and copy them in the appropriate folder, as suggested [here](http://blog.csdn.net/wendox/article/details/78734422). You will find the download/git link and the target folder in the `CMakeLists.txt` file in the `ExternalProject_Add` block. 
+
+**Example - `opencv3_catkin`:**
+```cmake
+SET(OPENCV_SRC_PATH "opencv3_src")
+ExternalProject_Add(opencv3_src
+  DEPENDS ${CONTRIB_NAME}
+  URL https://github.com/Itseez/opencv/archive/3.2.0.zip  # <========= LINK TO ARCHIVE
+  URL_MD5 bfc6a261eb069b709bcfe7e363ef5899
+  UPDATE_COMMAND ""
+  SOURCE_DIR ${OPENCV_SRC_PATH}                           # <========= TARGET FOLDER
+  BINARY_DIR opencv3_build
+  PATCH_COMMAND patch -p0 < ${CMAKE_SOURCE_DIR}/fix_python_discovery.patch
+  CONFIGURE_COMMAND cd ../${OPENCV_SRC_PATH} && cmake
+```
+ * Download the archive from: `https://github.com/Itseez/opencv/archive/3.2.0.zip`
+ * Extract the opencv folder to: `~/maplab_ws/build/opencv3_catkin/opencv3_src`
+
 # Sensors
 
 ## Q: How can I use Tango devices to create rosbags?
