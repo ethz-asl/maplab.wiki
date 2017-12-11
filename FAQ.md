@@ -69,10 +69,14 @@ sudo ln -s /usr/lib/libGL.so.1 /usr/lib/x86_64-linux-gnu/libGL.so
 ```
 
 ## Q: ImportError: No module named 'requests'
+
 Install requests by calling:
 ```
 sudo pip install requests
 ```
+
+## Q: Why are even some system dependencies wrapped into catkin packages? (eigen, protobuf, glog, opencv, ...)
+Since we support both Ubuntu 14.04 and 16.04 and even have some OSX users (no official support), the library versions provided by the system are varying too much and made developing compatible code a very tedious business. That's why we wrapped some of the system dependencies into catkin packages to gain full control over these libraries.
 
 
 ## Q: I have problems building the {opencv3, ceres, eigen, protobuf,...}_catkin package.
