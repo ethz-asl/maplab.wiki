@@ -15,16 +15,16 @@ create_new_map --map_key my_empty_key
 
 # Loading a map from a file system
 You can also load a map from the file system.
-You can use one of the provided [[Sample Datasets]] or try to load the map included in the [test data repository](https://github.com/ethz-asl/maplab_test_data/tree/master/test_maps/vi_app_test):
+You can use one of the provided [[Sample Datasets]]:
 ```
-load --map_folder ~/maplab_ws/src/maplab/tools/maplab_test_data/test_maps/vi_app_test/
+load --map_folder <path/to/the/downloaded/map>
 ```
 Note: the folder `vi_map`, in which the actual map data is stored, doesn't need to be specified.
 
-By default, the map key is automatically generated from the path, in this case the key will be `vi_app_test`.
+By default, the map key is automatically generated from the path, e.g. if the path is `path/to/the/downloaded/map`, the map key will be `map`.
 You can manually define the key under which the map should be stored in maplab by using the `map_key` flag when using `load`:
 ```
-load --map_key my_map_key --map_folder ~/maplab_ws/src/maplab/tools/maplab_test_data/test_maps/vi_app_test/
+load --map_key my_map_key --map_folder <path/to/the/downloaded/map>
 ```
 
 After loading or creating a new map, maplab automatically changes the selected map to the new map.
@@ -33,7 +33,7 @@ After loading a map, your console output should look like this:
 
 ![Creating and loading a map](images/maplab-new-map.png)
 
-Notice, how after the load operation, the loaded map (with the key `vi_app_test`) has automatically been selected.
+Notice, how after the load operation, the loaded map has automatically been selected.
 
 ## Loading multiple maps at once
 You can use the `load_all` command to load all maps from a given folder at once:
