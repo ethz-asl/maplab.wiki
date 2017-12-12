@@ -15,7 +15,7 @@ create_new_map --map_key my_empty_key
 
 # Loading a map from a file system
 You can also load a map from the file system.
-You can use one of the provided [[Sample Datasets]]:
+You can use a VI map from one of the provided [[Sample Datasets]]:
 ```
 load --map_folder <path/to/the/downloaded/map>
 ```
