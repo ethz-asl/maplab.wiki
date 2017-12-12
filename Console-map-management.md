@@ -17,14 +17,14 @@ create_new_map --map_key my_empty_key
 You can also load a map from the file system.
 You can use one of the provided [[Sample Datasets]] or try to load the map included in the [test data repository](https://github.com/ethz-asl/maplab_test_data/tree/master/test_maps/vi_app_test):
 ```
-load --map_folder ~/maplab_ws/src/maplab_public/tools/maplab_test_data/test_maps/vi_app_test/
+load --map_folder ~/maplab_ws/src/maplab/tools/maplab_test_data/test_maps/vi_app_test/
 ```
 Note: the folder `vi_map`, in which the actual map data is stored, doesn't need to be specified.
 
 By default, the map key is automatically generated from the path, in this case the key will be `vi_app_test`.
 You can manually define the key under which the map should be stored in maplab by using the `map_key` flag when using `load`:
 ```
-load --map_key my_map_key --map_folder ~/maplab_ws/src/maplab_public/tools/maplab_test_data/test_maps/vi_app_test/
+load --map_key my_map_key --map_folder ~/maplab_ws/src/maplab/tools/maplab_test_data/test_maps/vi_app_test/
 ```
 
 After loading or creating a new map, maplab automatically changes the selected map to the new map.
