@@ -102,6 +102,20 @@ ExternalProject_Add(opencv3_src
  * Download the archive from: `https://github.com/Itseez/opencv/archive/3.2.0.zip`
  * Extract the opencv folder to: `~/maplab_ws/build/opencv3_catkin/opencv3_src`
 
+## Q: static assertion failed: Voxblox 3D points and maplab 3D points are not the same!
+It seems that you have checked out an incorrect commit of Voxblox. Maplab requires a specific commit that guarantees compatibility. 
+
+Please make sure you have followed the installation instructions, specifically the line:
+```
+https://github.com/ethz-asl/maplab/wiki/Installation-Ubuntu
+```
+This should clone the correct versions of all the dependencies. 
+
+Alternatively, you can go to maplab dependencies repository:
+https://github.com/ethz-asl/maplab_dependencies
+and make sure your local commits of dependencies adhere to the ones in ``master`` branch.
+
+
 # Sensors
 
 ## Q: How can I use Tango devices to create rosbags?
