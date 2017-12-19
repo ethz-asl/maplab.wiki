@@ -5,6 +5,7 @@
 - [[Structure of the framework]]
 - [[Related Research]]
 - [[FAQ]]
+- [[Known Issues]]
 
 ### Installation
 - [[Installation Ubuntu]]
