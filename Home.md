@@ -22,6 +22,7 @@
 ### Tutorials for using maplab (Offline tools)
 - **Basics:**
   - [[Basic Console Usage]]
+  - [[Parameters (Gflags)]]
   - [[Console map management]]: load, save, basic visualization
   - [[Map visualization]]: see your map in RViz!
   - [[Preparing a single-session map]]: optimization, loop-closure
