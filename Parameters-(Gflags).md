@@ -1,4 +1,4 @@
-maplab uses gflags ([gflags_catkin](https://github.com/ethz-asl/gflags_catkin)) to pass parameters to executables and commands inside the maplab console. If you have never used gflags before, it might help you to take a look at the [gflags documentation](https://gflags.github.io/gflags/).
+Maplab uses gflags ([gflags_catkin](https://github.com/ethz-asl/gflags_catkin)) to pass parameters to executables and commands inside the maplab console. If you have never used gflags before, it might help you to take a look at the [gflags documentation](https://gflags.github.io/gflags/).
 
 ## Special gflags and flag files
 
