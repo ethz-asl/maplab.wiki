@@ -80,5 +80,5 @@ To use a VI map as a [localization map for ROVIOLI](Running-ROVIOLI-in-Localizat
 - The optimized VI map can be saved and loaded as a localization map into ROVIOLI.
 - The optimized VI map can be saved as a *localization summary map*. A localization summary map only contains the information necessary to perform localization (i.e., vertex poses and landmark descriptors and positions). The following command saves a localization summary map:
 ```
-generate_summary_map_and_save_to_disk --summary_map_path path/to/save/localization/summary/map
+generate_summary_map_and_save_to_disk --summary_map_save_path path/to/save/localization/summary/map
 ```
