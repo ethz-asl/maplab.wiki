@@ -124,7 +124,7 @@ Use the [Tango ROS Streamer app](http://wiki.ros.org/tango_ros_streamer) to publ
 
 ## Q: How can I use the Intel Realsense ZR300?
 
-We've tested this sensor and once properly calibrated, it works well with maplab. We provide a simple ROS node to use the sensor in this repository ([maplab_realsense](https://github.com/ethz-asl/maplab_realsense)). Related issues: [#32](https://github.com/ethz-asl/maplab/issues/32)
+We've tested this sensor and once properly calibrated, it works well with maplab. We provide a simple ROS node to use the sensor in this repository ([maplab_realsense](https://github.com/ethz-asl/maplab_realsense)). For an example calibration and more details, see the [ZR300 wiki page](https://github.com/ethz-asl/maplab/wiki/Intel-Realsense-ZR300). Related issues: [#32](https://github.com/ethz-asl/maplab/issues/32)
 
 # ROVIOLI
 
