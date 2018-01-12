@@ -6,7 +6,7 @@ The ROS-free launch of maplab (using the ``-ros_free`` flag) is currently not wo
 
 ### Building with unstable internet connection
 
-Building maplab will download and check-out dependencies, which can be very slow depending on the speed of you internet connection.
+Building maplab will download and check-out dependencies, which can be very slow depending on the speed of you internet connection. A more detailed answer can be found in the [FAQ](https://github.com/ethz-asl/maplab/wiki/FAQ#q-i-have-problems-building-the-opencv3-ceres-eigen-protobuf_catkin-package).
 
 ### Console crash when using gflags the wrong way
 
