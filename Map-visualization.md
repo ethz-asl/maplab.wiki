@@ -1,5 +1,20 @@
 ## Adding topics in RViz
-Start RViz in a new terminal:
+
+First, make sure you have an instance of roscore running. If not, you can start it in a terminal
+```
+roscore &
+```
+Then, start the maplab console:
+```
+rosrun maplab_console maplab_console
+```
+Now, load a map, and visualize it:
+```
+load --map_folder MH_01_easy  # or any other VI map you have.
+v
+```
+
+The command ``v`` publishes the map via the ROS messages (and registers the corresponding ROS topics). Start RViz in a new terminal:
 ```
 rviz
 ```
