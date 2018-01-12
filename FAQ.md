@@ -122,6 +122,9 @@ and make sure your local commits of dependencies adhere to the ones in ``master`
 
 Use the [Tango ROS Streamer app](http://wiki.ros.org/tango_ros_streamer) to publish the sensor data to ROS and record a rosbag.
 
+## Q: How can I use the Intel Realsense ZR300?
+
+We've tested this sensor and once properly calibrated, it works well with maplab. We provide a simple ROS node to use the sensor in this repository ([maplab_realsense](https://github.com/ethz-asl/maplab_realsense)). Related issues: [#32](https://github.com/ethz-asl/maplab/issues/32)
 
 # ROVIOLI
 
