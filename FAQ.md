@@ -118,6 +118,15 @@ and make sure your local commits of dependencies adhere to the ones in ``master`
 
 # Sensors
 
+## Q: What sensors are recommended for maplab?
+
+We are supporting the Skybotix VI-Sensor, Google Tango tablets and the Intel Realsense ZR300 by default and provide example calibrations for them [here](https://github.com/ethz-asl/maplab/tree/master/applications/rovioli/share) and [here](https://github.com/ethz-asl/maplab/wiki/Intel-Realsense-ZR300).
+
+Maplab focuses on visual-inertial mapping, therefore, the minimum requirements are: a gray-scale (preferably fish-eye) camera with global shutter and an IMU with similar or better characteristics as the ones in the sensors above (e.g. ADIS16488 or BMX055). The second critical component is a solid time synchronization between camera and IMU, i.e. ideally both devices are triggered based on the same clock. And finally, you will need to properly calibrate your sensor as described [here](https://github.com/ethz-asl/maplab/wiki/Initial-sensor-calibration-with-Kalibr) and [here](https://github.com/ethz-asl/maplab/wiki/Sensor-calibration-refinement).
+
+Please also have a look at the answer to the issue(s) below.
+Related issues: [#19](https://github.com/ethz-asl/maplab/issues/19)
+
 ## Q: How can I use Tango devices to create rosbags?
 
 Use the [Tango ROS Streamer app](http://wiki.ros.org/tango_ros_streamer) to publish the sensor data to ROS and record a rosbag.
