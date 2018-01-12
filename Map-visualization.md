@@ -27,8 +27,6 @@ Click on the tab *By topic* and select a topic to visualize and click OK on the 
 
 ![](images/visualization/rviz_by_topic.png)
 
-Note: The topics only appear in RViz after the map has been visualized from the maplab console. It means you might need to start maplab, load a map and call ``v``.
-
 ## Understanding visualization
 Start the maplab console:
 ```
