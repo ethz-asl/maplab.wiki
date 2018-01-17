@@ -62,7 +62,7 @@
    * Commands:
      ```bash
      # Inserts all depth maps into a voxblox TSDF grid and attaches it to the selected missions.
-     create_tsdf_from_depth_maps [--map_mission_list=ID_A,ID_B,ID_C]
+     create_tsdf_from_depth_resource [--map_mission_list=ID_A,ID_B,ID_C]
      # Loads the voxblox grid associated with the selected missions, extracts the ISO-surface and stores it as a PLY mesh file.
      create_mesh_from_tsdf_grid [--map_mission_list=ID_A,ID_B,ID_C] -dense_result_mesh_output_file=output_file.ply
      ```   
