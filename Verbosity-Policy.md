@@ -16,4 +16,4 @@ Level 2 should inform the user about what is being done in the background and es
 **Please note that every function of the multiagent mapping framework must have level 1 output at 1/30Hz informing the user about the progress. 
 Using LOG_INFO() is prohibited everywhere, except in code that is part of an executable only.** Penalty for violating this rule: http://helveticabold.tv/wordpress/wp-content/uploads/2010/03/09_fondue.jpg
 
-You can start your vi console with level 1 verbosity with ```./vi_console --v=1```
+You can start any application with verbosity level X like this: ```./application --v=X```
