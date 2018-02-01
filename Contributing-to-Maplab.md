@@ -8,6 +8,7 @@ We would like to ask you to stick to the following procedure when using the mapl
 - Prefer pull-requests which are focused on a particular feature/fix.
 - Prefer pull-requests that have a change-list of < 500 lines.
 - Write unit-tests for your code using gtest.
+- Follow the [[Verbosity Policy]]
 
 - Write at least one high level comment per method and class on the purpose unless the method name is entirely self explanatory.
 - Avoid comments that don't contain additional information beyond the obvious.
