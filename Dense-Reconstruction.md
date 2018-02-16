@@ -1,24 +1,27 @@
-## How do I attach my own depth maps/point clouds to the VI-map?
+## Introduction
 
-* If your VI-sensor setup already includes a depth sensor or provides a dense stereo pipeline you can attach the depth maps/point clouds  to the VI-map in your front-end or during a post-processing step using the resource system.
-   ```cpp
-   // Example: depth maps that originated from the camera at index 0 of the primary visual odometry camera setup, e.g. by means of a dense stereo matcher.
-   cv::Mat depth_map;
-   vi_map.storeRawDepthMap(depth_map, 0, &vertex);
-   ```
-   ```cpp
-   // Example: depth maps that were recorded by an additional, synchronized sensor, e.g. RGB-D sensor.
-   // Add the external camera model to the VIMission (only once).
-   aslam::Camera camera = ...;
-   aslam::Transformation T_C_B = ...;
-   ...
-   vi_mission.addOptionalCameraWithExtrinsics(camera, T_C_B);
-   ...
-   // For every depth map:
-   cv::Mat depth_map = ...;
-   int64_t timestamp_ns = ...;
-   vi_map.storeOptionalCameraRawDepthMap(camera.id(), timestamp_ns, depth_map, &vi_mission)
-   ```
+This page lists all the dense reconstruction tools available in maplab. If you would like try these tools yourself you will first need a map that contains images or depth maps. There are several ways to get such a map.
+
+
+ * The simplest way is to run ROVIOLI with the following flags. If you are not sure if your map has resources attached to it, use the commands `res_stats` and `ms` to verify the presence of resources and the correct number of cameras.
+
+```bash
+  # By providing ROVIOLI with the calibration for both cameras of the stereo sensor,
+  # it will build a map that also contains both of them. Please note that ROVIO will 
+  # always run in monocular mode, regardless of the second camera. Even though rovio 
+  # supports stereo cameras, there are some issues with this mode and the performance 
+  # doesn't really improve.
+  --ncamera_calibration=$ROVIO_CONFIG_DIR/ncamera-euroc-stereo.yaml
+
+  # This will attach all grayscale images of the cameras used for pose estimation to the map.
+  --map_builder_save_image_as_resources=true
+
+```
+
+
+ * If you develop your own image import function, your own interface to convert your mapping data to maplab maps or interface your own estimator, please have a look at [this](https://github.com/ethz-asl/maplab/wiki/Dense-Reconstruction#how-do-i-attach-my-own-color-imagesimagesdepth-mapspoint-clouds-to-the-vi-map) section on how to attach images and depth maps to the map in C++. Please don't hesitate to open an issue if you need help attaching your own resources.
+
+ * **Work in progress**: We are working on a way to provide ROVIOLI with an additional calibration file with more cameras and depth sensors (in addition to the ones used for pose estimation), which it will then subscribe to the camera topics and attach the images/depth maps to the map for you. Please let us know if you are interested in this feature.
 
 ## How do I compute a reconstruction based on the images attached to the VI-map?
 
@@ -164,3 +167,25 @@
        ```
      * Output:
        * Depth map resources (`backend::ResourceType::kRawDepthMap`) attached to the vertices.
+
+## How do I attach my own rgb images/images/depth maps/point clouds to the VI-map?
+
+* If your VI-sensor setup already includes a depth sensor or provides a dense stereo pipeline you can attach the depth maps/point clouds  to the VI-map in your front-end or during a post-processing step using the resource system.
+   ```cpp
+   // Example: depth maps that originated from the camera at index 0 of the primary visual odometry camera setup, e.g. by means of a dense stereo matcher.
+   cv::Mat depth_map;
+   vi_map.storeRawDepthMap(depth_map, 0, &vertex);
+   ```
+   ```cpp
+   // Example: depth maps that were recorded by an additional, synchronized sensor, e.g. RGB-D sensor.
+   // Add the external camera model to the VIMission (only once).
+   aslam::Camera camera = ...;
+   aslam::Transformation T_C_B = ...;
+   ...
+   vi_mission.addOptionalCameraWithExtrinsics(camera, T_C_B);
+   ...
+   // For every depth map:
+   cv::Mat depth_map = ...;
+   int64_t timestamp_ns = ...;
+   vi_map.storeOptionalCameraRawDepthMap(camera.id(), timestamp_ns, depth_map, &vi_mission)
+   ```
