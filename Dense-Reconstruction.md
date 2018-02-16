@@ -19,7 +19,7 @@ This page lists all the dense reconstruction tools available in maplab. If you w
 ```
 
 
- * If you develop your own image import function, your own interface to convert your mapping data to maplab maps or interface your own estimator, please have a look at [this](https://github.com/ethz-asl/maplab/wiki/Dense-Reconstruction#how-do-i-attach-my-own-color-imagesimagesdepth-mapspoint-clouds-to-the-vi-map) section on how to attach images and depth maps to the map in C++. Please don't hesitate to open an issue if you need help attaching your own resources.
+ * If you develop your own image import function, your own interface to convert your mapping data to maplab maps or interface your own estimator, please have a look at [this](https://github.com/ethz-asl/maplab/wiki/Dense-Reconstruction#how-do-i-attach-my-own-rgb-imagesimagesdepth-mapspoint-clouds-to-the-vi-map) section on how to attach images and depth maps to the map in C++. Please don't hesitate to open an issue if you need help attaching your own resources.
 
  * **Work in progress**: We are working on a way to provide ROVIOLI with an additional calibration file with more cameras and depth sensors (in addition to the ones used for pose estimation), which it will then subscribe to the camera topics and attach the images/depth maps to the map for you. Please let us know if you are interested in this feature.
 
