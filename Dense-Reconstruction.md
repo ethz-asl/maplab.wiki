@@ -30,7 +30,7 @@ This page lists all the dense reconstruction tools available in maplab. If you w
  * **Stereo dense reconstruction:**
    * Description:
 
-     A (semi-global) block matcher based stereo reconstruction pipeline that computes depth maps or point clouds based on gray-scale images that are attached to your VI-map.
+     A (semi-global) block matcher based stereo reconstruction pipeline that computes depth maps or point clouds based on gray-scale images that are attached to your VI-map. Have a look at this tutorial ([[Stereo Dense Reconstruction]]) on how to run this command on the EuRoC dataset. 
    * Prerequisites:
      * A VI-map with one or more missions that use a stereo camera suitable for [planar rectification](http://www.cs.unc.edu/~marc/tutorial/node98.html).
      * Gray-scale images attached to the VI-map (`backend::ResourceType::kRawImage`)
