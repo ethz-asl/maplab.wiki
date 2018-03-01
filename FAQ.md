@@ -145,6 +145,11 @@ Use the `--vio_camera_topic_suffix` flag to change or remove the suffix when run
 --vio_camera_topic_suffix="" # To remove the suffix completely
 ```
 
+## Q: How can I disable the graphical output of ROVIOLI to run it on a robot/server?
+
+Use the `--rovio_enable_frame_visualization=false` flag to disable the output.
+
+
 # Optimization
 
 ## Q: My map only contains very few landmarks. Why?
