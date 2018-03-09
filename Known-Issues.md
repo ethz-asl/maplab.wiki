@@ -16,3 +16,9 @@ The console will crash if gflags (except `bool` gflags) are provided with no arg
 
 We observed that with higher GCC versions there can be build errors or even segfaults. E.g. this issue https://github.com/ethz-asl/maplab/issues/30. Try compiling with the default Ubuntu 14.04/16.04 versions of GCC, these are being tested by our build server.
 
+### Passing color images to ROVIOLI -> very sparse VIMaps (low number of vertices)
+
+ROVIOLI seems to produce extremely sparse (in terms of number of vertices) maps if a color camera is passed in as a tracking camera. We assume the color image is being corrupted or misinterpreted by our feature tracker or it is simply to large to get successful feature tracks. If you encounter this issue try converting the images to grayscale images first and we would be eager to hear if that solved the problem.
+
+Related Issues: [#49](https://github.com/ethz-asl/maplab/issues/49)
+
