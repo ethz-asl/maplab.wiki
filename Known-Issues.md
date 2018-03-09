@@ -18,7 +18,7 @@ We observed that with higher GCC versions there can be build errors or even segf
 
 ### Passing color images to ROVIOLI -> very sparse VIMaps (low number of vertices)
 
-ROVIOLI seems to produce extremely sparse (in terms of number of vertices) maps if a color camera is passed in as a tracking camera. We assume the color image is being corrupted or misinterpreted by our feature tracker or it is simply to large to get successful feature tracks. If you encounter this issue try converting the images to grayscale images first and we would be eager to hear if that solved the problem.
+ROVIOLI seems to produce extremely sparse (in terms of number of vertices) maps if a color camera is passed in as a tracking camera. We assume the color image is being corrupted or misinterpreted by our feature tracker or it is simply to large to get successful feature tracks. If you encounter this issue try converting the images to grayscale images first. We would be interested to hear if that solved the problem or if additional changes were necessary.
 
 Related Issues: [#49](https://github.com/ethz-asl/maplab/issues/49)
 
