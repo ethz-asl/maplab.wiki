@@ -43,7 +43,7 @@ This page lists all the dense reconstruction tools available in maplab. If you w
 
      An example flagfile can be found here:
      ```
-     maplab/algorithms/dense-reconstruction/stereo-dense-reconstruction/parameters/stereo_params.gflags
+     maplab/algorithms/dense-reconstruction/stereo-dense-reconstruction/parameter/stereo_params.gflags
      ```
      Use the flag `--flagfile` to pass the parameters to the console command.
 
