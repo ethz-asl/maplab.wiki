@@ -43,6 +43,10 @@ In order to compile all packages in debug mode, i.e. no optimizations plus debug
 ```
 -DCMAKE_BUILD_TYPE=Debug
 ```
+**Important:** Switching these modes does not automatically rebuild packages that have been build before, therefore, clean the workspace first to be sure the new mode is adopted by all packages.
+```
+catkin clean --yes
+```
 
 ### Change individual packages to Debug mode
 If you want to efficiently debug a program it makes sense to switch only the package that the error is contained in to ```Debug``` mode.
