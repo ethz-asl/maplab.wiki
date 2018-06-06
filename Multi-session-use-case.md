@@ -19,6 +19,8 @@ The files you need:
    * imu-sigmas-rovio_cla.yaml
    * imu-adis16488_cla.yaml
 
+Alternatively, you can download the prebuilt maps directly from our [dataset page](https://github.com/ethz-asl/maplab/wiki/Sample-Datasets#cla-dataset-from-the-paper).
+
 ### Instructions:
 
  1. Use the [[Running ROVIOLI in VIO mode]] tutorial to create the initial open-loop maps.
