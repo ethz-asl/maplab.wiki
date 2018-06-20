@@ -23,7 +23,7 @@ When you're done, there's no need to commit the map back.
 If you want to work with the map in a multithreaded environment, you can use thread safe accesses:
 ```cpp
 {
-  vi_map::VIMapManager::MapWriteAccess map = map_manger.getMapWriteAccess("key_of_map");
+  vi_map::VIMapManager::MapWriteAccess map = map_manager.getMapWriteAccess("key_of_map");
   // Map is now locked.
 
   // Work with map.
@@ -43,7 +43,7 @@ You can have multiple read accesses at the same time, but only on write access c
 
 To use the thread safe accesses, you can use a pointer-like syntax:
 ```cpp
-vi_map::VIMapManager::MapWriteAccess map = map_manger.getMapWriteAccess("key_of_map");
+vi_map::VIMapManager::MapWriteAccess map = map_manager.getMapWriteAccess("key_of_map");
 
 // Dereference map.
 vi_map::VIMap& map_reference = *map;
