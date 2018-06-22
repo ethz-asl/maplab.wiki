@@ -1,4 +1,4 @@
-## Installing on Ubuntu 14.04, 16.04, 18.04
+## Installing on Ubuntu 14.04, 16.04, (experimental: 18.04)
 
 ### Install required system packages
 
