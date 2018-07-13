@@ -66,6 +66,8 @@ If you record a rosbag using the ZR300 sensor, there are 4 options to use the re
 
 ## Reconstruction Results
 
+Once depth maps or point clouds are attached to the VIMap, they can be used to create 3D reconstructions, as explained in the following wiki page: [[Dense-Reconstruction]]
+
 ![image](https://user-images.githubusercontent.com/5071588/37495231-9afec4ba-28ac-11e8-9a62-29bc9e6e1d6b.png)
 
 *Result of attaching ZR300 point clouds into a maplab map and using TSDF integration. Note that the IMU to depth map calibration is based on the camera calibration and extrinsics published by the maplab_realsense driver and would need to be calibrated with kalibr for more exact results.*
