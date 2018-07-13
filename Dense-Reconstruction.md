@@ -5,23 +5,23 @@ This page lists all the dense reconstruction tools available in maplab. If you w
 
  * The simplest way is to run ROVIOLI with the following flags. If you are not sure if your map has resources attached to it, use the commands `res_stats` and `ms` to verify the presence of resources and the correct number of cameras.
 
-```bash
-  # By providing ROVIOLI with the calibration for both cameras of the stereo sensor,
-  # it will build a map that also contains both of them. Please note that ROVIO will 
-  # always run in monocular mode, regardless of the second camera. Even though rovio 
-  # supports stereo cameras, there are some issues with this mode and the performance 
-  # doesn't really improve.
-  --ncamera_calibration=$ROVIO_CONFIG_DIR/ncamera-euroc-stereo.yaml
+    ```bash
+      # By providing ROVIOLI with the calibration for both cameras of the stereo sensor,
+      # it will build a map that also contains both of them. Please note that ROVIO will 
+      # always run in monocular mode, regardless of the second camera. Even though rovio 
+      # supports stereo cameras, there are some issues with this mode and the performance 
+      # doesn't really improve.
+      --ncamera_calibration=$ROVIO_CONFIG_DIR/ncamera-euroc-stereo.yaml
 
-  # This will attach all grayscale images of the cameras used for pose estimation to the map.
-  --map_builder_save_image_as_resources=true
+      # This will attach all grayscale images of the cameras used for pose estimation to the map.
+      --map_builder_save_image_as_resources=true
+    
+    ```
 
-```
-
-
+ * Use the [[Resource-Importer]] to attach images, depth maps or point clouds to a VIMap.
  * If you develop your own image import function, your own interface to convert your mapping data to maplab maps or interface your own estimator, please have a look at [this](https://github.com/ethz-asl/maplab/wiki/Dense-Reconstruction#how-do-i-attach-my-own-rgb-imagesimagesdepth-mapspoint-clouds-to-the-vi-map) section on how to attach images and depth maps to the map in C++. Please don't hesitate to open an issue if you need help attaching your own resources.
+ * **Wishlist**: We are thinking about a way to provide ROVIOLI with an additional calibration file with more cameras and depth sensors (in addition to the ones used for pose estimation), which it will then subscribe to the camera topics and attach the images/depth maps to the map for you. Please let us know if you are interested in this feature.
 
- * **Work in progress**: We are working on a way to provide ROVIOLI with an additional calibration file with more cameras and depth sensors (in addition to the ones used for pose estimation), which it will then subscribe to the camera topics and attach the images/depth maps to the map for you. Please let us know if you are interested in this feature.
 
 ## How do I compute a reconstruction based on the images attached to the VI-map?
 
