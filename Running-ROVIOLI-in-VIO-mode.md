@@ -128,7 +128,7 @@ Here is a list of the most important flags to enable/disable visualization of ce
 
 ### Visualization of ROVIO features/state
 
-<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_rovio.png" width="900">
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_rovio.png" width="800">
 
 This OpenCV window visualizes the state and the features computed by ROVIO. These features are **NOT** used to build the VIMap or localization map later, but exist only within ROVIO. 
 
@@ -138,7 +138,7 @@ Enable/disable using the following flag:
 ```
 ### Visualization of Maplab feature tracking module
 
-<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_maplab_tracking.png" width="900">
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_maplab_tracking.png" width="800">
 
 The maplab feature tracking module computes and matches Brisk or FREAK features, which are used by the map builder to construct the pose graph/VIMap. The results of the keypoint detection and feature matching can be published as ROS image topics.
 
@@ -160,7 +160,7 @@ Topics:
 
 ### Visualization of T_M_I and T_G_I
 
-<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_debug_markers.png" width="900">
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_debug_markers.png" width="800">
 
 These markers visualize the pose estimates for each frame (odometry = T_M_I, localized = T_G_I).
 
@@ -176,8 +176,8 @@ Topics:
 
 ### Visualization of VIMap and Localization
 
-<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_pose_graph.png" width="450">
-<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_localization_results.png" width="450">
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_pose_graph.png" width="400">
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_localization_results.png" width="400">
 
 These markers visualize the VIMap that is being built by ROVIOLI as well as the landmark correspondences found by the localization module.
 
