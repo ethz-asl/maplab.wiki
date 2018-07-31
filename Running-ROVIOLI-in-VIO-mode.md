@@ -110,9 +110,9 @@ Then, in a separate terminal, start your data source:
 ```bash
 rosbag play MH_01_easy.bag  # or start your sensor node.
 ```
+# Output
 
-# Visualization during ROVIOLI
-The following rostopics are published during ROVIOLI:
+By default the pose estimates are published on the following rostopics:
 - `/maplab_rovio/T_G_I`
 - `/maplab_rovio/T_G_M` Identity in the case of no localization.
 - `/maplab_rovio/T_M_I`
@@ -120,9 +120,82 @@ The following rostopics are published during ROVIOLI:
 - `/maplab_rovio/bias_gyro`
 - `/maplab_rovio/velocity_I`
 
-The following visualizations are present in RViz:
-- `/maplab_rovio/T_G_I`: Marker visualization of the current pose.
-- `/maplab_rovio/T_G_M`: Marker of the transformation from global to mission frame (this is identity in the case of no localization).
-- `vi_map_baseframe`: Basefrom of the generated VI map.
-- `vi_map_edges/viwls`: Edges from the generated VI map. An edge links two vertices.
-- `vi_map_vertices`: Vertex positions of the generated VI map.
+# Visualization
+
+Use [this](https://github.com/ethz-asl/maplab/blob/pre_release_public/july-2018/applications/rovioli/share/rviz-rovioli.rviz) RViz config to visualize the most important ROVIOLI topics.
+
+Here is a list of the most important flags to enable/disable visualization of certain components of maplab/ROVIOLI:
+
+### Visualization of ROVIO features/state
+
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_rovio.png" width="800">
+
+This OpenCV window visualizes the state and the features computed by ROVIO. These features are **NOT** used to build the VIMap or localization map later, but exist only within ROVIO. 
+
+Enable/disable using the following flag:
+```bash
+--rovio_enable_frame_visualization
+```
+### Visualization of Maplab feature tracking module
+
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_maplab_tracking.png" width="800">
+
+The maplab feature tracking module computes and matches Brisk or FREAK features, which are used by the map builder to construct the pose graph/VIMap. The results of the keypoint detection and feature matching can be published as ROS image topics.
+
+Enable/disable using the following flag:
+```bash
+--detection_visualize_keypoints
+--feature_tracker_visualize_feature_tracks
+--feature_tracker_visualize_keypoint_matches
+--feature_tracker_visualize_keypoints
+--feature_tracker_visualize_keypoints_individual_frames
+```
+Topics:
+```bash
+# For each frame N a separate topic is used:
+/tracking/keypoints_raw_cam{N}
+/tracking/keypoint_matches_camera_{N}
+/tracking/keypoint_outlier_matches_camera_{N}
+```
+
+### Visualization of T_M_I and T_G_I
+
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_debug_markers.png" width="800">
+
+These markers visualize the pose estimates for each frame (odometry = T_M_I, localized = T_G_I).
+
+Enable/disable using the following flag:
+```bash
+--publish_debug_markers
+```
+Topics:
+```bash
+/debug_T_G_I
+/debug_T_M_I
+```
+
+### Visualization of VIMap and Localization
+
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_pose_graph.png" width="400">
+<img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_localization_results.png" width="400">
+
+These markers visualize the VIMap that is being built by ROVIOLI as well as the landmark correspondences found by the localization module.
+
+Enable/disable using the following flag:
+```bash
+--rovioli_visualize_map
+```
+Topics:
+```bash
+# Pose graph
+/vi_map_baseframe
+/vi_map_landmarks
+/vi_map_vertices
+/vi_map_edges/viwls
+
+# Localizer results
+/landmark_pairs
+/loop_closures
+/loopclosure_database
+/loopclosure_inliers
+```
