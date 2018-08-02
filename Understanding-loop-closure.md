@@ -5,11 +5,11 @@ The loopclosure system of maplab is based on projected BRISK/FREAK descriptors. 
 2. Covisibility filtering of the matches using the covisibility graph of the prior map. This step filters out matches from non-relevant parts of the prior map and only keeps the matches pointing to the most widely-matched places.
 3. Pnp+RANSAC geometric verification that verifies if the established 2D-3D matches are geometrically consistent with the prior map structure.
 
-The loopclosure engine of maplab is used by ROVIOLI and multiple algorithms within the maplab console, e.g.:
-* ROVIOLI localization,
-* ``aam`` to find links between missions and anchor them,
-* ``relax`` to add loopclosure edges and perform robust posegraph optimization,
-* ``lc`` command to find loopclosures and merge landmarks.
+The loopclosure engine of maplab is used by ROVIOLI and multiple algorithms within the maplab console:
+* ROVIOLI localization
+* ``aam`` finds links between missions and anchor them, i.e. aligns them rigidly.
+* ``relax`` adds loopclosure edges (relative 6DOF pose constraints between two frames) and perform robust posegraph optimization. The loop closure edges are removed again after the optimization.
+* ``lc`` find loopclosures and merge the landmarks.
 
 ## Useful parameters
 
@@ -17,7 +17,7 @@ Depending on your specific needs, it might be worth to tune the parameters. You 
 
 - `lc_num_ransac_iters`: (reasonable range: 100-1000). The maximum number of RANSAC iterations for the geometric verification. Increasing this number increases the chance of finding a good PnP solution, but affects performance. Worth a try for offline loopclosing.
 - `lc_ransac_pixel_sigma`: (default: 2.0, reasonable range: 2.0-8.0). The pixel sigma used for the PnP RANSAC pose estimation. Increasing this value increases recall, but increases the chance of accepting geometrically bogus loop-closures. This parameter often also depends on the number, configuration and calibration quality of the camera(s). In general, the better the calibration (both intrinsics and extrinsics), the lower this value can be chosen.
-- `lc_min_image_time_seconds`: (default: 10). Whenever a vertex is queried against the database for a loop-closure, all descriptor matches associated with vertices that are less than `ld_min_image_time_seconds` seconds before or after the time of the query vertex are ignored. This makes sure that loops are closed against immediately following or preceding structure.
+- `lc_min_image_time_seconds`: (default: 10). Whenever a vertex is queried against the database for a loop-closure, all descriptor matches associated with vertices that are less than `ld_min_image_time_seconds` seconds before or after the time of the query vertex are ignored. This prevents loop closures from being found between a frame and a temporally close neighbor frame on the same trajectory. If this threshold is decreased a lot, what happens is that loop closure behaves similar to feature tracking (which is highly inefficient).
 - `lc_min_inlier_count`: (reasonable range: 10-40) The minimum number of PnP RANSAC inliers to treat the solution as valid. Making this number smaller increases the chance of loopclosing, but also has a good chance to introduce bogus loopclosures.
 - `lc_num_neighbors`: (reasonable range: 3-10). Determines the number of nearest-neighbor descriptors retrieved for each query descriptor. This number per default depends on the number of landmarks/observations in the map. Setting it to a larger value increases recall but may decrease precision.
 
