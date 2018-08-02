@@ -14,6 +14,7 @@
 - [[Sample Datasets]]
 
 ### Tutorials for ROVIOLI (Online frontend)
+- [[ROVIOLI introduction]]
 - [[Running ROVIOLI in VIO mode]]: calibration files, rostopics, bag/topic mode, visualization
 - [[Running ROVIOLI in Localization mode]]
 - [[Multi-session mapping with ROVIOLI]]
