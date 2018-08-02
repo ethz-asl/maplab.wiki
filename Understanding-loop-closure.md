@@ -5,11 +5,11 @@ The loopclosure system of maplab is based on projected BRISK/FREAK descriptors. 
 2. Covisibility filtering of the matches using the covisibility graph of the prior map. This step filters out matches from non-relevant parts of the prior map and only keeps the matches pointing to the most widely-matched places.
 3. Pnp+RANSAC geometric verification that verifies if the established 2D-3D matches are geometrically consistent with the prior map structure.
 
-The loopclosure engine of maplab is used by ROVIOLI and multiple algorithms within the maplab console, e.g.:
-* ROVIOLI localization,
-* ``aam`` to find links between missions and anchor them,
-* ``relax`` to add loopclosure edges and perform robust posegraph optimization,
-* ``lc`` command to find loopclosures and merge landmarks.
+The loopclosure engine of maplab is used by ROVIOLI and multiple algorithms within the maplab console:
+* ROVIOLI localization
+* ``aam`` finds links between missions and anchor them, i.e. aligns them rigidly.
+* ``relax`` adds loopclosure edges (relative 6DOF pose constraints between two frames) and perform robust posegraph optimization. The loop closure edges are removed again after the optimization.
+* ``lc`` find loopclosures and merge the landmarks.
 
 ## Useful parameters
 
