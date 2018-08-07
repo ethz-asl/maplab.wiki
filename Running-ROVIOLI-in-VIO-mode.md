@@ -130,7 +130,7 @@ Here is a list of the most important flags to enable/disable visualization of ce
 
 <img src="https://github.com/ethz-asl/maplab/wiki/images/rovioli_viz_rovio.png" width="800">
 
-This OpenCV window visualizes the state and the features computed by ROVIO. These features are **NOT** used to build the VIMap or localization map later, but exist only within ROVIO. 
+This OpenCV window visualizes the state and the features computed by ROVIO. These features are **NOT** used to build the VIMap or localization map later, but exist only within ROVIO to perform local state estimation.
 
 Enable/disable using the following flag:
 ```bash
