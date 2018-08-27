@@ -8,8 +8,9 @@ To run a ROVIOLI, the following calibration files are required:
 - Camera calibration, [example file for the Euroc datasets](https://github.com/ethz-asl/maplab/blob/master/applications/rovioli/share/ncamera-euroc.yaml)
 - IMU parameters maplab, [example file for the Euroc datasets](https://github.com/ethz-asl/maplab/blob/master/applications/rovioli/share/imu-adis16488.yaml)
 - IMU parameters Rovio, [example file for the Euroc datasets](https://github.com/ethz-asl/maplab/blob/master/applications/rovioli/share/imu-sigmas-rovio.yaml)
+- Rovio calibration file ``rovio_default_config.info``, [example file](https://github.com/ethz-asl/maplab/blob/master/applications/rovioli/share/rovio_default_config.info)
 
-See [[Sensor Calibration Format]] for more information on these files.
+See [[Sensor Calibration Format]] for more information on these files. The calibration files should be located in a directory pointed by ``$ROVIO_CONFIG_DIR`` environment variable, the default is ``maplab_ws/src/maplab/applications/rovioli/share``.
 
 In addition, a bag file containing the dataset (see [[Sample Datasets]]) or a live source needs to be available.
 
