@@ -3,6 +3,9 @@
 - `imu_parameters_maplab`
 - `imu_parameters_rovio`
 
+
+Additionally, the standard config file [`rovio_default_config.info`](https://github.com/ethz-asl/maplab/blob/master/applications/rovioli/share/rovio_default_config.info) is required to sit in the same directory as the calibration files. Please consult the [rovio Wiki pages](https://github.com/ethz-asl/rovio/wiki) for the meaning of the specific parameters.
+
 # `ncamera_calibration`
 The ncamera file determines the camera calibration. It can be obtained from tools like [Kalibr](Initial-sensor-calibration-with-Kalibr). E.g., the ncamera file may look like [the following](https://github.com/ethz-asl/maplab/blob/master/applications/rovioli/share/ncamera-euroc.yaml):
 
