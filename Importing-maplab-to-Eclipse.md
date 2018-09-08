@@ -1,4 +1,4 @@
-**Adapted version, original author: Simon Lynen**
+**Adapted from wiki page written by Simon Lynen**
 
 ### Install LLVM plugin:
 * Help -> "Install New Software".
