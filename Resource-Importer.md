@@ -6,6 +6,9 @@ The resource importer provides a tool to attach resources (images, depth maps, p
 
 Requirements:
  * Calibrated camera setup. This includes both the primary visual inertial camera + the optional camera (depth, color, etc.).
+ * Build the `resource_importer` package, it is not a dependency of the maplab console.
+
+Procedure:
 
 1. Record a rosbag (all topics needed for ROVIOLI + the camera (info) topic of the resource you want to attach)
 2. Compute a maplab map using ROVIOLI
