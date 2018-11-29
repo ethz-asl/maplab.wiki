@@ -36,7 +36,6 @@
   - [[Stereo Dense Reconstruction]]: EuRoC, multi-session reconstruction use-case
 
 ### Hardware integration and sensor calibration
-- [[How to integrate a new sensor]]: *coming soon* (IMU-Sigmas - Janosch's tutorial)
 - [[Sensor Calibration Format]]: ncamera, imu-sigmas
 - [[Initial sensor calibration with Kalibr]]
 - [[Sensor calibration refinement]]: refine your sensor calibration
