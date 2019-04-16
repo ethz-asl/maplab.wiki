@@ -33,3 +33,5 @@ For more details, please have a look at the [maplab](https://www.researchgate.ne
 ### Known Issues
 
  * **Planar motion/ground vehicles:** Visual inertial mapping from single cameras can only get scale from the IMU. If ROVIOLI is deployed on a ground vehicle, the IMU is not excited in Z direction and if the vehicle moves at constant velocity there are barely any useful measurements to be obtained from the IMU. This has a significant impact on the estimation and can result in divergence, large drift error and scale drift.
+
+ * **Changing the number of patches or other core ROVIO parameters:** If you want to change the number of patches tracked by ROVIO or any of the other core ROVIO parameters, you will need to adapt the code directly. Unlike the normal ROVIO version where you can set it at compile time with variables like these (`ROVIO_PATCHSIZE=4 ROVIO_NMAXFEATURE=250`).
