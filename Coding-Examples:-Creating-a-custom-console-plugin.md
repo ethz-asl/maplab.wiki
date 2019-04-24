@@ -163,7 +163,7 @@ Then you can add your new command in the constructor of your previously created 
 # Testing your plugin
 After you have created your plugin, you can compile your plugin:
 ```
-catkin build --no-deps hello_world_plugin
+catkin build hello_world_plugin
 ```
 and start maplab:
 ```
