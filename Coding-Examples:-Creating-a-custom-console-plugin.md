@@ -52,8 +52,10 @@ The console plugin needs to depend on the package `console_common`, everything e
 Finally, we can take care of the C++ code. Create a file `src/hello-world-plugin.cc`:
 ```cpp
 #include <iostream>
-
-#include <console-common/console-plugin-base.h>
+#include <string>
+#include <map-manager/map-manager.h>
+#include <vi-map/vi-map.h>
+#include <console-common/console.h>
 
 // Your new plugin needs to derive from ConsolePluginBase.
 // (Alternatively, you can derive from ConsolePluginBaseWithPlotter if you need
